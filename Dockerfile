@@ -16,7 +16,7 @@ RUN curl --fail --show-error --location --retry 3 \
     && mkdir source \
     && tar -xzf source.tar.gz -C source --strip-components=1
 WORKDIR /build/source
-RUN ./autogen.sh \
+RUN bash ./autogen.sh \
     && ./configure --without-gui --without-miniupnpc --disable-tests --disable-bench --with-incompatible-bdb \
     && make -j"${MAKE_JOBS}" \
     && install -d /out/bin \
