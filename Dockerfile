@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS build
-ARG SOURCE_COMMIT=b3b5e6473e1a13fcc7936b5b1785892ab9553edd
-ARG SOURCE_ARCHIVE_SHA256=d945e037f361d3a648e5de15bd1635fb57f4089c542ad6a2b78f122fabe643f0
+ARG SOURCE_COMMIT=7bb4fb2f9d650595b3cbf68616057cf4bcb963ed
+ARG SOURCE_ARCHIVE_SHA256=120025c107fcdbc42428fc73a5220453cea546168ca5f2aa70ac779f87712054
 ARG MAKE_JOBS=2
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -25,7 +25,7 @@ RUN bash ./autogen.sh \
     && strip --strip-unneeded /out/bin/worldcoind /out/bin/worldcoin-cli
 
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
-ARG SOURCE_COMMIT=b3b5e6473e1a13fcc7936b5b1785892ab9553edd
+ARG SOURCE_COMMIT=7bb4fb2f9d650595b3cbf68616057cf4bcb963ed
 ARG WORLDCOIN_VERSION=0.16.3-arqop1
 LABEL org.opencontainers.image.title="Worldcoin Core" \
       org.opencontainers.image.source="https://github.com/arqop/docker-worldcoin" \
@@ -44,7 +44,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=build /out/bin/worldcoind /usr/local/bin/worldcoind
 COPY --from=build /out/bin/worldcoin-cli /usr/local/bin/worldcoin-cli
 COPY --from=build /build/source/COPYING /usr/share/doc/worldcoin/COPYING
-RUN ldd /usr/local/bin/worldcoind > /tmp/ldd && ! grep -F 'not found' /tmp/ldd && rm /tmp/ldd
+RUN ! (ldd /usr/local/bin/worldcoind; ldd /usr/local/bin/worldcoin-cli) | grep -F 'not found'
 WORKDIR /home/worldcoin
 USER 10001:10001
 VOLUME ["/home/worldcoin/.worldcoin"]
