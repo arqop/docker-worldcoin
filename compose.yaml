@@ -1,7 +1,7 @@
 name: worldcoin
 services:
   worldcoin:
-    image: ghcr.io/arqop/worldcoin:latest
+    image: ghcr.io/arqop/worldcoin@sha256:ef7759736dec1aa2f35bd8716cfa1d5e9b2d1f627a6441fb51864f5cbd7a527b
     pull_policy: always
     restart: unless-stopped
     stop_grace_period: 2m
