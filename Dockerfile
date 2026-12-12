@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS build
-ARG SOURCE_COMMIT=30335f2da8e7bde538a8161c1c7788ed0eb0ca1e
-ARG SOURCE_ARCHIVE_SHA256=64e124887e42f77c551554f1cc038326e055a027c11332cfe2d10a8961f9cf56
+ARG SOURCE_COMMIT=b3b5e6473e1a13fcc7936b5b1785892ab9553edd
+ARG SOURCE_ARCHIVE_SHA256=d945e037f361d3a648e5de15bd1635fb57f4089c542ad6a2b78f122fabe643f0
 ARG MAKE_JOBS=2
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -17,7 +17,7 @@ RUN curl --fail --show-error --location --retry 3 \
     && tar -xzf source.tar.gz -C source --strip-components=1
 WORKDIR /build/source
 RUN bash ./autogen.sh \
-    && CXXFLAGS="-O2 -DBOOST_BIND_GLOBAL_PLACEHOLDERS" ./configure --without-gui --without-miniupnpc --disable-tests --disable-bench --with-incompatible-bdb \
+    && ./configure --without-gui --without-miniupnpc --disable-tests --disable-bench --with-incompatible-bdb \
     && make -j"${MAKE_JOBS}" \
     && install -d /out/bin \
     && install -m 0755 src/worldcoind /out/bin/worldcoind \
@@ -25,7 +25,7 @@ RUN bash ./autogen.sh \
     && strip --strip-unneeded /out/bin/worldcoind /out/bin/worldcoin-cli
 
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
-ARG SOURCE_COMMIT=30335f2da8e7bde538a8161c1c7788ed0eb0ca1e
+ARG SOURCE_COMMIT=b3b5e6473e1a13fcc7936b5b1785892ab9553edd
 ARG WORLDCOIN_VERSION=0.16.3-arqop1
 LABEL org.opencontainers.image.title="Worldcoin Core" \
       org.opencontainers.image.source="https://github.com/arqop/docker-worldcoin" \
