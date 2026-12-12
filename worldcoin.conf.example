@@ -1,0 +1,14 @@
+server=1
+daemon=0
+listen=1
+port=11081
+rpcport=11082
+rpcbind=0.0.0.0
+rpcallowip=10.240.53.0/24
+rpcuser=replace-with-private-rpc-user
+rpcpassword=replace-with-long-random-rpc-password
+
+# AuxPoW templates and wallet accounting need the full chain.
+txindex=1
+prune=0
+maxconnections=64

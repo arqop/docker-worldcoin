@@ -1,0 +1,41 @@
+name: worldcoin
+services:
+  worldcoin:
+    image: ghcr.io/arqop/worldcoin:latest
+    pull_policy: always
+    restart: unless-stopped
+    stop_grace_period: 2m
+    command:
+      - -datadir=/home/worldcoin/.worldcoin
+      - -conf=/home/worldcoin/.worldcoin/worldcoin.conf
+      - -printtoconsole
+    volumes:
+      - type: bind
+        source: ./worldcoin-data
+        target: /home/worldcoin/.worldcoin
+        bind:
+          create_host_path: false
+    ports:
+      - "11081:11081/tcp"
+    networks:
+      worldcoin_net: {}
+      zetacoin_rpc:
+        ipv4_address: 10.240.53.6
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          worldcoin-cli -datadir=/home/worldcoin/.worldcoin
+          -conf=/home/worldcoin/.worldcoin/worldcoin.conf getblockcount >/dev/null
+      interval: 30s
+      timeout: 10s
+      retries: 6
+      start_period: 3m
+    logging:
+      driver: local
+networks:
+  worldcoin_net:
+    enable_ipv6: true
+  zetacoin_rpc:
+    external: true
+    name: arqop-stack_zetacoin_rpc_backend
