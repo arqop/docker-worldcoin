@@ -17,7 +17,7 @@ RUN curl --fail --show-error --location --retry 3 \
     && tar -xzf source.tar.gz -C source --strip-components=1
 WORKDIR /build/source
 RUN bash ./autogen.sh \
-    && ./configure --without-gui --without-miniupnpc --disable-tests --disable-bench --with-incompatible-bdb \
+    && CXXFLAGS="-O2 -DBOOST_BIND_GLOBAL_PLACEHOLDERS" ./configure --without-gui --without-miniupnpc --disable-tests --disable-bench --with-incompatible-bdb \
     && make -j"${MAKE_JOBS}" \
     && install -d /out/bin \
     && install -m 0755 src/worldcoind /out/bin/worldcoind \
