@@ -26,11 +26,12 @@ RUN bash ./autogen.sh \
 
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ARG SOURCE_COMMIT=7bb4fb2f9d650595b3cbf68616057cf4bcb963ed
-ARG WORLDCOIN_VERSION=0.16.3-arqop1
-LABEL org.opencontainers.image.title="Worldcoin Core" \
-      org.opencontainers.image.source="https://github.com/arqop/docker-worldcoin" \
+ARG WORLDCOIN_VERSION=0.17.1-arqop1
+LABEL org.opencontainers.image.title="ARQOP Worldcoin Core" \
+      org.opencontainers.image.source="https://github.com/arqop/worldcoin" \
       org.opencontainers.image.revision="${SOURCE_COMMIT}" \
-      org.opencontainers.image.version="${WORLDCOIN_VERSION}"
+      org.opencontainers.image.version="${WORLDCOIN_VERSION}" \
+      io.arqop.build-recipe="https://github.com/arqop/docker-worldcoin"
 ENV HOME=/home/worldcoin
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates coreutils libboost-chrono1.83.0 libboost-filesystem1.83.0 \

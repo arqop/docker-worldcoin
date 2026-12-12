@@ -4,6 +4,8 @@
 
 This repository builds and publishes `ghcr.io/arqop/worldcoin` for `linux/amd64` from the pinned ARQOP Core fork [`arqop/worldcoin`](https://github.com/arqop/worldcoin). The Dockerfile pins the source commit and verifies its codeload archive SHA-256.
 
+The current package version is `0.17.1-arqop1` and is published as both `:0.17.1-arqop1` and `:latest`. The daemon's P2P subversion remains `/WorldcoinCore:0.17.1/` to match the network protocol. OCI source and revision labels identify the ARQOP Worldcoin source commit; `io.arqop.build-recipe` and `io.arqop.build-revision` identify this image recipe separately.
+
 The image builds the daemon and CLI on Ubuntu 24.04 with wallet support, disables the GUI, tests, benchmarks, and UPnP, retains the upstream COPYING notice, checks runtime shared-library links, line-buffers daemon output, and runs as UID/GID 10001.
 
 ## Compose
