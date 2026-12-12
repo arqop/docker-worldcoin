@@ -18,7 +18,7 @@ RUN curl --fail --show-error --location --retry 3 \
 WORKDIR /build/source
 RUN bash ./autogen.sh \
     && ./configure --without-gui --without-miniupnpc --disable-tests --disable-bench --with-incompatible-bdb \
-    && make -j"${MAKE_JOBS}" \
+    && chmod +x share/genbuild.sh \n    && make -j"${MAKE_JOBS}" \
     && install -d /out/bin \
     && install -m 0755 src/worldcoind /out/bin/worldcoind \
     && install -m 0755 src/worldcoin-cli /out/bin/worldcoin-cli \
